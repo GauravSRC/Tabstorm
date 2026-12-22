@@ -25,7 +25,7 @@ function Results({session, retry, back}: {session:Session; retry:()=>void; back:
     <h1>{won ? "Day saved!" : "Time’s up!"}</h1>
     <p>{r.missed.length ? "Missed deadline · " + r.missed.join(", ") : "All three tasks finished on time."}</p>
     <div className="score"><strong>{score(r)}</strong> pts</div>
-    <small>{completed(r)} tasks × 100 + {r.bonus} reply points</small>
+    <small>{completed(r)} {completed(r) === 1 ? "task" : "tasks"} × 100 + {r.bonus} reply points</small>
     <table><thead><tr><th>{p ? "Same day" : "Run recap"}</th>{p && <th>Previous</th>}<th>This run</th></tr></thead>
       <tbody>{rows.map(([title,now,before])=><tr key={title}><th>{title}</th>{p && <td>{before}</td>}<td>{now}</td></tr>)}</tbody>
     </table>
@@ -46,7 +46,7 @@ export default function Game() {
 
   useEffect(() => { document.documentElement.dataset.theme = read("theme") === "dark" ? "dark" : "light"; }, []);
   useEffect(() => {
-    screen.current?.focus({preventScroll:true});
+    if (stage !== "home") screen.current?.focus({preventScroll:true});
     window.scrollTo(0,0);
   },[stage]);
 
@@ -84,7 +84,7 @@ export default function Game() {
   }}>
     <header>
       <div className="brand"><span><Zap fill="currentColor"/></span>Tabstorm</div>
-      <nav>{session && <button onClick={home}><ArrowLeft/> Exit</button>}
+      <nav>{session && <button onClick={home} aria-label="Exit"><ArrowLeft/><span>Exit</span></button>}
         <button onClick={()=>dialog.current?.showModal()} aria-label="How to play"><CircleHelp/></button>
         <button aria-label="Toggle theme" onClick={toggleTheme}><Moon className="moon"/><Sun className="sun"/></button>
       </nav>

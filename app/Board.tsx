@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Clock3, Inbox, LockKeyhole, Hourglass, Bell, FolderClock, Paperclip, FileText, CodeXml, Send, Zap } from "lucide-react";
 import { Run, Action, blocked, completed, cost, parked, score } from "../game/engine";
 
@@ -14,6 +14,8 @@ export function Board({ run: r, act }: { run: Run; act: (a: Action) => void }) {
   const replyCost = cost(r, "Inbox");
   const key = day.messages.find(m => m.effect === "unlock")!;
   const required = r.mail[key.id];
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => { list.current?.scrollTo(0,0); },[required,tray]);
   const tip = required === "new" || required === "later" ?
     `Required in ${required === "later" ? "Later" : "Inbox"}! Handle by minute ${key.due} to unlock ${unlock.title}.` :
     day.seed === "bell-1" && !required ? "Try Work twice on Lab notes. A switch adds 1 setup minute." :
@@ -31,7 +33,7 @@ export function Board({ run: r, act }: { run: Run; act: (a: Action) => void }) {
     </section>
     <div className="board">
       <section className="window tasks">
-        <h2><Paperclip/> Task tabs <small>{r.switches} switches</small></h2>
+        <h2><Paperclip/> Task tabs <small>{r.switches} {r.switches === 1 ? "switch" : "switches"}</small></h2>
         {day.tasks.map((t,i) => {
           const Icon = [FileText,CodeXml,Send][i];
           const left = remaining[t.id], locked = blocked(r, t);
@@ -42,10 +44,10 @@ export function Board({ run: r, act }: { run: Run; act: (a: Action) => void }) {
               <div className="grow">
                 <div className="meter">{Array.from({length:t.effort}, (_,i) => <i key={i} className={i < t.effort-left ? "filled" : ""}/>)}</div>
                 {locked ? <small><LockKeyhole/> {t.requires === "reply" ? "Needs reply" : "Finish " + day.tasks.find(d => d.id === t.requires)?.title}</small> :
-                <small>{left} left {left && context === t.id ? "· Active" : ""}</small>}
+                <small>{left} left {left && context === t.id ? <span className="pill">Active</span> : null}</small>}
                 {locked && <small className="left">{left} left</small>}
               </div>
-              {left ? <button className="primary" disabled={locked} aria-label={`Work on ${t.title}, ${price} minutes`} onClick={() => act(t.id)}>Work · {price}m</button> : <Check className="check"/>}
+              {left ? <button className="primary" disabled={locked} aria-label={`Work on ${t.title}, ${price === 1 ? "1 minute" : "2 minutes including setup"}`} onClick={() => act(t.id)}>Work · {price}m</button> : <Check className="check"/>}
             </div>
           </article>;
         })}
@@ -55,7 +57,7 @@ export function Board({ run: r, act }: { run: Run; act: (a: Action) => void }) {
           <button aria-pressed={!tray} onClick={() => setTray(false)}><Inbox/> Inbox {fresh.length}{required === "new" && " !"}</button>
           <button aria-pressed={tray} disabled={!parked(r)} onClick={() => setTray(true)}><FolderClock/> Later {parked(r)}/2{required === "later" && " !"}</button>
         </div>
-        <div className="letters">
+        <div className="letters" ref={list}>
         {!messages.length && <div className="empty"><Inbox/>{next ? "Next ping at minute " + next.at : "All caught up."}</div>}
         {messages.map(m => {
           const required = m.effect === "unlock";
@@ -66,7 +68,7 @@ export function Board({ run: r, act }: { run: Run; act: (a: Action) => void }) {
             <div className="row actions">
               <button disabled={late} className="primary" onClick={() => handle(`handle:${m.id}`)}>{late ? "Too late" : "Handle · " + replyCost + "m"}</button>
               {!tray && <button disabled={parked(r) === 2} onClick={() => act(`later:${m.id}`)}>Later</button>}
-              {!required && <button title="Remove without points" onClick={() => handle(`dismiss:${m.id}`)}>Dismiss</button>}
+              {!required && <button title="Remove without points" onClick={() => handle(`dismiss:${m.id}`)}>Dismiss · 0</button>}
             </div>
           </article>;
         })}

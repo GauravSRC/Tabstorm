@@ -89,6 +89,7 @@ article strong{display:block;font-size:19px;letter-spacing:-.03em;overflow-wrap:
 .meter i{height:10px;border-radius:4px;background:#bac4de;flex:1}
 .meter .filled{background:var(--blue);animation:arrive .15s ease-out}
 .active{background:var(--soft);box-shadow:inset 5px 0 var(--blue)}
+.pill{animation:glide .17s ease-out;background:var(--blue);color:white;border-radius:12px;padding:0 8px}
 .done{background:var(--green)}
 .check{width:40px;height:40px;stroke-dasharray:26;animation:draw .2s ease-out}
 .urgent{background:var(--orange)}
@@ -120,6 +121,7 @@ dialog.window{margin:auto;overflow:auto;color:inherit;max-width:min(94vw,540px)}
 dialog::backdrop{background:#0b153990}
 @keyframes pulse{to{opacity:.6}}
 @keyframes arrive{from{opacity:.5;transform:translateY(5px)}}
+@keyframes glide{from{opacity:0;transform:translateX(-10px)}}
 @keyframes count{from{transform:translateY(100%)}}
 @keyframes draw{from{stroke-dashoffset:26}}
 @keyframes wipe{from{clip-path:circle(0 at 85% 5%)}to{clip-path:circle(145% at 85% 5%)}}
@@ -210,5 +212,10 @@ dialog::backdrop{background:#0b153990}
   .tasks article{padding-block:5px}
   header{height:54px}
   .letters{max-height:clamp(122px,calc(100svh - 512px),210px)}
+}
+@media(max-width:370px){
+  nav button span{display:none}
+  .actions button{padding-inline:5px}
+  .grow small{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
