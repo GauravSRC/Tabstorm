@@ -36,11 +36,9 @@ function Results({ session, retry, back }: { session: Session; retry: () => void
   return (
     <section className="window panel results">
       <div className="medal">{won ? <Trophy /> : <AlarmClock />}</div>
-      <h1>{won ? "Day saved!" : "Time’s up!"}</h1>
+      <h1>{won ? "Day saved!" : r.minute < r.day.horizon ? "Deadline missed" : "Time’s up!"}</h1>
       <p>
-        {r.missed.length
-          ? "Missed deadline · " + r.missed.join(", ")
-          : "All three tasks finished on time."}
+        {won ? "All three tasks finished on time." : r.missed.join(", ") || "Unfinished tasks remain."}
       </p>
       <div className="score">
         <strong>{score(r)}</strong> pts
@@ -90,7 +88,7 @@ export default function Game() {
   const [remix, setRemix] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const screen = useRef<HTMLDivElement>(null);
-  const pointer = useRef({ time: 0, x: 0, y: 0 });
+  const pointer = useRef<{ button: Element; time: number; x: number; y: number } | null>(null);
   const stage = session?.run.status ?? (remix ? "remix" : "home");
 
   useEffect(() => {
@@ -133,14 +131,22 @@ export default function Game() {
           e.preventDefault();
       }}
       onClickCapture={(e) => {
-        if (!e.detail) return;
+        if (!e.detail || stage !== "playing" || !(e.target instanceof Element)) return;
+        const button = e.target.closest("button");
+        if (!button) return;
         const last = pointer.current;
-        if (e.timeStamp - last.time < 180 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 12) {
+        // A handled message can disappear and expose another button under the pointer.
+        if (
+          last &&
+          (last.button === button || !last.button.isConnected) &&
+          e.timeStamp - last.time < 180 &&
+          Math.hypot(e.clientX - last.x, e.clientY - last.y) < 12
+        ) {
           e.stopPropagation();
           e.preventDefault();
           return;
         }
-        pointer.current = { time: e.timeStamp, x: e.clientX, y: e.clientY };
+        pointer.current = { button, time: e.timeStamp, x: e.clientX, y: e.clientY };
       }}
     >
       <header>

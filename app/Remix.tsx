@@ -20,8 +20,12 @@ export function Remix({ play, back }: { play: (challenge: Challenge) => void; ba
   const [preview, setPreview] = useState<Challenge>();
   const [note, setNote] = useState("");
   const active = useRef<AbortController | null>(null);
+  const previewPanel = useRef<HTMLElement>(null);
   const saved = read("remix");
   useEffect(() => () => active.current?.abort(), []);
+  useEffect(() => {
+    if (preview) previewPanel.current?.scrollIntoView({ block: "nearest" });
+  }, [preview]);
 
   function cancel() {
     active.current?.abort();
@@ -133,7 +137,7 @@ export function Remix({ play, back }: { play: (challenge: Challenge) => void; ba
         </div>
       )}
       {preview && (
-        <section className="preview">
+        <section className="preview" ref={previewPanel}>
           <small>
             {preview.source} {preview.model}
           </small>
@@ -143,7 +147,12 @@ export function Remix({ play, back }: { play: (challenge: Challenge) => void; ba
           <p role="status">{note}</p>
           {preview.day.tasks.map((t) => (
             <div key={t.id} className="row">
-              <b>{t.title}</b>
+              <div>
+                <b>{t.title}</b>
+                {t.requires && t.requires !== "reply" && (
+                  <small>After {preview.day.tasks.find((task) => task.id === t.requires)?.title}</small>
+                )}
+              </div>
               <span>
                 {t.effort}m · due {t.due}
               </span>

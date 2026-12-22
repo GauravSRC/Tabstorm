@@ -70,7 +70,15 @@ test("phone can park the required message, retrieve it and win without storage",
   await expect(page.getByRole("button", { name: /Dismiss/ })).toBeInViewport({ ratio: 1 });
   await expect(page.locator(".urgent").getByText("Later")).toBeInViewport({ ratio: 1 });
   await page.locator(".urgent").getByText("Later").tap();
-  await button(page, /Later 1/).tap();
+  // Two distinct taps on the adjacent edges must both take effect.
+  const later = button(page, /Later 1/);
+  const inbox = button(page, /Inbox 1/);
+  const left = (await inbox.boundingBox())!;
+  const right = (await later.boundingBox())!;
+  await page.touchscreen.tap(Math.ceil(right.x + 0.1), right.y + 22);
+  await page.touchscreen.tap(Math.floor(left.x + left.width - 0.1), left.y + 22);
+  await expect(inbox).toHaveAttribute("aria-pressed", "true");
+  await later.tap();
   await page
     .locator(".urgent")
     .getByRole("button", { name: /Handle/ })
@@ -103,7 +111,8 @@ test("keyboard navigation, help, missed required reply and instant retry", async
   await page.keyboard.press("Enter");
   await page.keyboard.press("Enter");
   for (let i = 0; i < 4; i++) await button(page, /Wait/).press("Enter");
-  await expect(page.getByText(/Missed deadline.*Required reply/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Deadline missed" })).toBeVisible();
+  await expect(page.getByText(/Required reply · Mika/)).toBeVisible();
   await button(page, "Same day again").press("Enter");
   await expect(page.getByText("Min 0 / 12")).toBeVisible();
 });
