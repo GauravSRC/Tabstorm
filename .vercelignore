@@ -1,0 +1,7 @@
+artifacts/
+tests/
+docs/
+test-results/
+playwright-report/
+.env*
+*.tsbuildinfo
