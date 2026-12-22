@@ -33,18 +33,18 @@ flowchart LR
   R -->|Unavailable| B
 ```
 
-The App Router app runs on Vercel. Every turn runs locally. A run holds the day snapshot with seed, engine version, action log, context, counters and inbox. Replaying the same actions needs no API call or randomness. The last comparison lasts until you leave the day or refresh. Only the theme and latest validated AI proposal with seed and model are saved to versioned browser storage. A saved day is compiled and checked again before play. Storage failure leaves play available.
+Next.js 16.5.3 (App Router) and React 19.3.1 render the desktop using TypeScript, CSS, SVG and Lucide icons. The browser keeps the day snapshot, seed, engine version, action log and counters in memory. Replaying the same actions needs no API call or randomness. The comparison lasts until you leave the day or refresh. The theme and most recent validated AI proposal, seed and model can persist on this device. A saved day is compiled and checked again before play. Storage failure leaves play available.
 
 ## Remix my day
 
-The configured model is `gemini-3.1-flash-lite` through the official `@google/genai` SDK. The shipped public build has AI disabled pending a verified free project key. **Built-in fallback** opens Campus rush. Only a validated response from the provider earns the **AI-generated challenge** label. No live provider result has been verified.
+**Remix is live.** Choose **Remix my day → Use example → Generate day**. The server calls `gemini-3.1-flash-lite` through `@google/genai` 3.12.0. Only a verified result earns the **AI-generated challenge** label. In the [production preview](docs/media/05-remix.png), the lab analysis, email and code were due at minutes 5, 9 and 16. We completed that exact day twice with a single generation request. Your day may differ.
 
 Use fictional details. If enabled, the route sends your submitted description with fixed game rules and a response schema to Google. No run history is included. Generated titles may reflect what you typed. Avoid private information and review [Google's free-tier data terms](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite).
 
 1. The route limits streamed JSON to 4,096 bytes and the description to 600 characters. A single provider attempt has a 10-second abort and a 1,400-token output cap inside a 15-second route.
 2. Gemini proposes three tasks with effort 2–4 and urgency 1–3, plus 4–6 messages. Zod and the compiler check identifiers, plain text, lengths, allowed effects, timing, distinct bonus deadlines and backward-only dependencies. B requires the reply. C can depend on A or B.
 3. The compiler allocates slack from urgency around A → required reply → B → C. Efforts 4, 3 and 3 take 14 minutes including three switches and a reply. The same reducer used by the board must win with this sequence. This proves feasibility only.
-4. Rejected output, a timeout, cancellation of a pending request, quota errors and missing configuration never block built-in play. Cancellation discards the request. Other generation failures offer the labeled fallback.
+4. Cancellation discards a pending request. A timeout, rejected output, quota limit or missing configuration offers Campus rush as **Built-in fallback**. You can always start a built-in day while generation is pending.
 
 ## Run locally
 
@@ -66,7 +66,7 @@ Verification runs lint, strict type checking, Vitest, the production build and P
 
 ## Deployment and limits
 
-The project root is the repo root. Vercel Hobby uses Next.js defaults and Node 22.x. The initial deployment used the authenticated CLI. After a verified push, run `npx vercel link --project tabstorm --yes` once and `npx vercel deploy --prod` from the clean revision when the GitHub integration is unavailable. Check the project and owner before deploying. Production environment changes require a fresh deployment.
+Vercel Hobby builds the repository root using the Next.js defaults and Node 22.x. Pushing to GitHub `main` triggers a production deployment and a separate GitHub Actions verification run. The three server variables in `.env.example` are configured privately in Vercel Production. Changes to them require a fresh deployment. Verify the Git SHA and the [public alias](https://tabstorm-two.vercel.app) after each release.
 
 The published Vercel firewall rule matches POST on `/api/scenario`, with a fixed window of three requests per IP per 60 seconds. [Vercel rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) is regional. Shared IPs may hit the limit and Google has separate account quotas. There is no global quota tracker. Set `AI_ENABLED=false` and redeploy to stop generation. Built-in rounds remain available while the site is reachable. There is no offline installer or account sync.
 

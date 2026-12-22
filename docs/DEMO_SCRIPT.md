@@ -1,6 +1,6 @@
-# Tabstorm demo · 85 seconds
+# Tabstorm demo · 83.4 seconds
 
-The captioned MP4 lives in `artifacts/Tabstorm-demo.mp4` outside Git. The browser recording uses normal-speed clicks on the [public game](https://tabstorm-two.vercel.app). It shows one complete First bell round and a second real run with a labeled cut. The comparison comes directly from the game.
+Upload **`artifacts/Tabstorm-demo-live.mp4`**. This captioned recording uses normal-speed gameplay from the [public game](https://tabstorm-two.vercel.app). Two labeled cuts take the viewer to the second result and then to a separate live Gemini session. The comparison comes directly from the two recorded runs.
 
 | Time | What to show | Suggested narration |
 | --- | --- | --- |
@@ -13,8 +13,8 @@ The captioned MP4 lives in `artifacts/Tabstorm-demo.mp4` outside Git. The browse
 | 45–53 | Same day again. Repeat the two notes actions. | Same deadlines. Same interruptions. This time I go straight to Inbox. |
 | 53–58 | Handle Mika, then Jo. | The second reply takes just one minute because I’m already in Inbox. |
 | 58–66 | Label the cut to the actual second result. | I finished the patch and pitch. Eleven minutes again, but one fewer switch let me earn fifteen extra points. |
-| 66–73 | Choose day, Remix my day, Use example, Generate day. | When enabled, Gemini proposes tasks, urgency and interruptions based on a fictional day. |
-| 73–81 | Show the real Built-in fallback preview. | The game checks proposals by replaying a winning sequence. Live AI is off here, so I get a built-in day. |
-| 81–85 | Back to the title and public URL. | Which interruptions would you take? |
+| 66–73 | Labeled cut to the live site. Remix my day, Use example, Generate day. | I describe a fictional day. Gemini proposes tasks, effort, urgency and interruptions. |
+| 73–80.5 | Show the AI-generated challenge label, tasks and deadlines. | The game checks a winning sequence before offering the day. This time I need to email the research lead before I can work on the code. |
+| 80.5–83.4 | Play this day. Show the new board and the public URL. | What would you tackle first? |
 
-For a retake, capture the browser at 1280 × 800 with the cursor visible and keep credentials and browser chrome out of frame. Record both rounds completely. After Jo’s reply in run two, finish Patch the bug twice and Club pitch twice. Cut only the repeated work, visibly label the cut and keep the comparison on screen. If a free key is configured and the AI label is verified, replace the fallback segment with the real preview and point out its task efforts, deadlines and required reply. Keep the final edit within 60–90 seconds.
+The local originals are `artifacts/two-runs.webm` and `artifacts/live-remix.webm`. In the second run, the omitted actions were Patch the bug twice and Club pitch twice. The production Remix preview in the video is [also saved as a screenshot](media/05-remix.png).

@@ -2,19 +2,23 @@
 
 ## Elevator pitch
 
-Beat three deadlines on a tiny desktop. Every switch costs a minute. Replay the same inbox and see which interruptions were worth it.
+Beat three deadlines on a tiny desktop. Every switch costs a minute. Replay the same inbox to see what one different decision buys you, or let Gemini remix your day.
 
 ## Problem and solution
 
-I lose time switching between coursework, coding, applications and team messages. Tabstorm makes each switch cost a minute and lets me replay the same day to see when batching replies helps.
+I lose time finding my place again whenever I switch between coursework, coding, applications and team messages. Tabstorm makes each switch cost one minute and lets me replay the exact same day to see which interruptions were worth it.
 
 ## Project story
 
-I can ignore a sticker pack, but ignoring a teammate’s repo invite can stop an entire project. I wanted to turn that difference into a decision you could actually play.
+A sticker pack can wait. A teammate’s repo invite might be the only way I can start a bug fix. I wanted to make a game where ignoring everything can lose the day, and answering everything can lose it too.
 
-I built a turn-based desktop with three task tabs, one shared Inbox and two Later slots. Reading never drains the clock. In the recorded game, I finished the same three tasks in 11 simulated minutes twice. The second time, answering two messages together saved one setup minute and earned 15 extra points.
+I gave each change of context a one-minute setup cost to capture the time I spend remembering where I was. The clock pauses while you think. Messages can unlock work, offer a small bonus before a deadline or simply distract you. Two replies in one Inbox visit share the setup cost.
 
-The tricky part was making a generated day fair. The optional Gemini route asks for effort, urgency, dependencies and interruptions. My compiler builds deadlines around a feasible schedule, then plays it through the same engine as the player. A failed check opens a labeled built-in day. The public demo shows this fallback with live AI disabled.
+The twist is **Same day again**. The tasks, deadlines and messages stay exactly the same, so you can see the effect of changing your decisions. In the demo I finished twice in 11 simulated minutes. Batching replies saved one switch and gave me time to help Jo, taking my score from 300 to 315.
+
+**Remix my day** sends a short fictional description to Gemini 3.1 Flash-Lite. Gemini proposes work, urgency, dependencies and interruptions. The game validates the proposal, calculates deadlines and plays a winning sequence through its own engine before offering the challenge. That proves at least one way to win. Other strategies can still fail.
+
+I tested deadline boundaries, duplicate taps, replay and provider failures, then played the public build on desktop and phone-sized screens. I also completed real Gemini days twice locally and in production. Generation depends on availability and quota. If a response fails verification, the game offers a clearly labeled built-in challenge.
 
 ## Built with
 
@@ -25,5 +29,3 @@ Next.js, React, TypeScript, CSS, SVG, Gemini API, Google Gen AI SDK, Zod, Vitest
 - [Play Tabstorm](https://tabstorm-two.vercel.app)
 - [GitHub repository](https://github.com/GauravSRC/Tabstorm)
 - [Thumbnail](media/thumbnail.png) and [screenshots](https://github.com/GauravSRC/Tabstorm/tree/main/docs/media)
-
-The public video link is pending owner upload. Use the public YouTube or Vimeo watch URL in the video field.
