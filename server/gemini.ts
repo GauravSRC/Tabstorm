@@ -22,7 +22,8 @@ delete schema.$schema;
 export async function generate(description: string, apiKey: string, model: string, signal: AbortSignal) {
   const ai = new GoogleGenAI({ apiKey, httpOptions: { retryOptions: { attempts: 1 } } });
   const result = await ai.models.generateContent({
-    model, contents: description,
+    model,
+    contents: description,
     config: {
       systemInstruction: instructions,
       abortSignal: signal,

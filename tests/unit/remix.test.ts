@@ -29,9 +29,13 @@ const proposal = {
 
 const description = "An interview, a pitch and coursework";
 function post(body = JSON.stringify({ description })) {
-  return POST(new Request("http://localhost/api/scenario", {
-    method: "POST", headers: { "Content-Type": "application/json" }, body,
-  }));
+  return POST(
+    new Request("http://localhost/api/scenario", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body,
+    }),
+  );
 }
 
 beforeEach(() => {
@@ -49,10 +53,16 @@ afterEach(() => {
 it("compiles structured output into the same playable snapshot on replay", async () => {
   generateContent.mockResolvedValue({ text: JSON.stringify(proposal) });
   const result = await (await post()).json();
-  expect(generateContent).toHaveBeenCalledWith(expect.objectContaining({
-    model: "mock-model", contents: description,
-    config: expect.objectContaining({ responseMimeType: "application/json", responseJsonSchema: expect.any(Object) }),
-  }));
+  expect(generateContent).toHaveBeenCalledWith(
+    expect.objectContaining({
+      model: "mock-model",
+      contents: description,
+      config: expect.objectContaining({
+        responseMimeType: "application/json",
+        responseJsonSchema: expect.any(Object),
+      }),
+    }),
+  );
   expect(result.source).toBe("ai");
   expect(result.day).toEqual(compile(proposal, result.day.seed));
   expect(replay(result.day, witness(result.day))).toMatchObject({ status: "won", minute: 14 });
@@ -75,22 +85,30 @@ it("rejects invalid references, cycles, impossible timings and unsafe content", 
 });
 
 it("bounds streamed bytes independently of the description length before calling Google", async () => {
-  for (const body of ["{", JSON.stringify({ description: "x".repeat(601) }),
-    " ".repeat(4096) + JSON.stringify({ description })]) {
+  for (const body of [
+    "{",
+    JSON.stringify({ description: "x".repeat(601) }),
+    " ".repeat(4096) + JSON.stringify({ description }),
+  ]) {
     expect((await post(body)).status).toBe(400);
   }
   expect(generateContent).not.toHaveBeenCalled();
 });
 
-it.each([["AI_ENABLED", "false"], ["GEMINI_API_KEY", ""]])("keeps play available without %s", async (key, value) => {
+it.each([
+  ["AI_ENABLED", "false"],
+  ["GEMINI_API_KEY", ""],
+])("keeps play available without %s", async (key, value) => {
   vi.stubEnv(key, value);
   expect(await (await post()).json()).toMatchObject({ source: "fallback", day: days[1] });
   expect(generateContent).not.toHaveBeenCalled();
 });
 
 it("falls back on provider failures, refusals, malformed JSON and invalid mechanics", async () => {
-  generateContent.mockRejectedValueOnce(new Error("Quota exceeded"))
-    .mockResolvedValueOnce({}).mockResolvedValueOnce({ text: "{" })
+  generateContent
+    .mockRejectedValueOnce(new Error("Quota exceeded"))
+    .mockResolvedValueOnce({})
+    .mockResolvedValueOnce({ text: "{" })
     .mockResolvedValueOnce({ text: JSON.stringify({ ...proposal, messages: [] }) });
   for (let i = 0; i < 4; i++) {
     expect(await (await post()).json()).toMatchObject({ source: "fallback", day: days[1] });
@@ -100,9 +118,12 @@ it("falls back on provider failures, refusals, malformed JSON and invalid mechan
 
 it("aborts the SDK request at ten seconds and returns a verified fallback", async () => {
   vi.useFakeTimers();
-  generateContent.mockImplementation(({ config }) => new Promise((_, reject) => {
-    config.abortSignal.addEventListener("abort", () => reject(new Error("Aborted")));
-  }));
+  generateContent.mockImplementation(
+    ({ config }) =>
+      new Promise((_, reject) => {
+        config.abortSignal.addEventListener("abort", () => reject(new Error("Aborted")));
+      }),
+  );
   const response = post();
   await vi.advanceTimersByTimeAsync(10_000);
   expect(generateContent.mock.calls[0][0].config.abortSignal.aborted).toBe(true);

@@ -2,7 +2,9 @@ import { Action, Day, replay } from "./engine";
 
 export const days: Day[] = [
   {
-    title: "First bell", seed: "bell-1", horizon: 12,
+    title: "First bell",
+    seed: "bell-1",
+    horizon: 12,
     tasks: [
       { id: "A", title: "Lab notes", effort: 2, due: 5, requires: null },
       { id: "B", title: "Patch the bug", effort: 2, due: 9, requires: "reply" },
@@ -16,7 +18,9 @@ export const days: Day[] = [
     ],
   },
   {
-    title: "Campus rush", seed: "rush-1", horizon: 18,
+    title: "Campus rush",
+    seed: "rush-1",
+    horizon: 18,
     tasks: [
       { id: "A", title: "Lab report", effort: 4, due: 7, requires: null },
       { id: "B", title: "Ship the API", effort: 3, due: 13, requires: "reply" },
@@ -31,7 +35,9 @@ export const days: Day[] = [
     ],
   },
   {
-    title: "Finals frenzy", seed: "finals-1", horizon: 18,
+    title: "Finals frenzy",
+    seed: "finals-1",
+    horizon: 18,
     tasks: [
       { id: "A", title: "Exam prep", effort: 4, due: 5, requires: null },
       { id: "B", title: "Merge fixes", effort: 4, due: 12, requires: "reply" },
@@ -50,7 +56,7 @@ export const days: Day[] = [
 
 export function witness(day: Day): Action[] {
   const [a, b, c] = day.tasks;
-  const key = day.messages.find(m => m.effect === "unlock");
+  const key = day.messages.find((m) => m.effect === "unlock");
   if (!key) throw new Error("Missing required message");
   const work = (t: typeof a) => Array<Action>(t.effort).fill(t.id);
   const actions: Action[] = [...work(a), `handle:${key.id}`, ...work(b), ...work(c)];

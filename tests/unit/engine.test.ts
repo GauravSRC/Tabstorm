@@ -3,7 +3,9 @@ import { cost, replay, score, start, step, type Day } from "../../game/engine";
 import { days, witness } from "../../game/days";
 
 const day: Day = {
-  title: "Boundary cases", seed: "tiny", horizon: 11,
+  title: "Boundary cases",
+  seed: "tiny",
+  horizon: 11,
   tasks: [
     { id: "A", title: "Draft", effort: 1, due: 1, requires: null },
     { id: "B", title: "Edit", effort: 1, due: 9, requires: "reply" },
@@ -62,16 +64,31 @@ it("processes arrivals during setup, batches replies and accepts inclusive deadl
 it("ends during setup if a deadline passes before the useful minute", () => {
   const run = replay(day, ["A", "wait", "handle:key", "wait", "wait", "wait", "wait", "B"]);
   expect(run).toMatchObject({
-    minute: 9, status: "lost", missed: ["Edit"], remaining: { B: 1 }, mail: { help: "expired" },
+    minute: 9,
+    status: "lost",
+    missed: ["Edit"],
+    remaining: { B: 1 },
+    mail: { help: "expired" },
   });
 });
 
 it("stops on the final minute when the last task is unfinished", () => {
-  const run = replay(day, ["A", "wait", "handle:key", "B", "wait", "wait", "wait", "wait", "wait", "wait"]);
+  const run = replay(day, [
+    "A",
+    "wait",
+    "handle:key",
+    "B",
+    "wait",
+    "wait",
+    "wait",
+    "wait",
+    "wait",
+    "wait",
+  ]);
   expect(run).toMatchObject({ minute: day.horizon, status: "lost", missed: ["Submit"] });
 });
 
-it.each(days)("can finish $title and reproduce the result from the snapshot", challenge => {
+it.each(days)("can finish $title and reproduce the result from the snapshot", (challenge) => {
   const path = witness(challenge);
   const result = replay(challenge, path);
   expect(result).toMatchObject({ status: "won", log: path, switches: 3 });

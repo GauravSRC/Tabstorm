@@ -2,7 +2,9 @@
   "name": "tabstorm",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": "22.x" },
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -26,8 +28,10 @@
     "@types/node": "22",
     "@types/react": "19",
     "@types/react-dom": "19",
+    "@next/eslint-plugin-next": "16.5.3",
     "eslint": "10.17.0",
-    "eslint-config-next": "16.5.3",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "typescript-eslint": "8.77.0",
     "typescript": "6",
     "vitest": "5.1.2"
   }
