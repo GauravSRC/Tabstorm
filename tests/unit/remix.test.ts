@@ -116,6 +116,14 @@ it("falls back on provider failures, refusals, malformed JSON and invalid mechan
   expect(generateContent).toHaveBeenCalledTimes(4);
 });
 
+it("never labels a token-limited response as AI even when the prefix parses", async () => {
+  generateContent.mockResolvedValueOnce({
+    text: JSON.stringify(proposal),
+    candidates: [{ finishReason: "MAX_TOKENS" }],
+  });
+  expect(await (await post()).json()).toMatchObject({ source: "fallback", day: days[1] });
+});
+
 it("aborts the SDK request at ten seconds and returns a verified fallback", async () => {
   vi.useFakeTimers();
   generateContent.mockImplementation(

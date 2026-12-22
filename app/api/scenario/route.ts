@@ -48,7 +48,25 @@ export async function POST(request: Request) {
     signal.throwIfAborted();
     const day = compile(input, crypto.randomUUID());
     return Response.json({ source: "ai", day, model, proposal: input });
-  } catch {
+  } catch (error) {
+    if (process.env.NODE_ENV !== "test") {
+      // Never log a provider error object, request or generated text.
+      const status = error instanceof Error && "status" in error ? error.status : undefined;
+      const category = signal.aborted
+        ? "aborted"
+        : typeof status === "number"
+          ? `provider HTTP ${status}`
+          : error instanceof z.ZodError
+            ? "invalid proposal"
+            : error instanceof SyntaxError
+              ? "invalid JSON"
+              : error instanceof RangeError
+                ? "empty or truncated output"
+                : error instanceof TypeError
+                  ? "transport"
+                  : "provider or scenario rejected";
+      console.warn("Remix unavailable", category);
+    }
     return fallback(
       signal.aborted ? "Generation timed out or was cancelled." : "No verified remix was available.",
     );
