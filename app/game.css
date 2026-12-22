@@ -1,0 +1,34 @@
+*{box-sizing:border-box}
+body{margin:0;background:#c6d7ff;color:#192448;font:16px/1.35 system-ui,sans-serif}
+main{max-width:990px;margin:auto;padding:16px}
+header,.row,.readout,.tabs,h2,button,small,.readout strong{display:flex;align-items:center;gap:8px}
+header,.row,.readout{justify-content:space-between}
+header{margin-bottom:20px;font-weight:800}
+button{font:inherit;font-weight:700;cursor:pointer;border:2px solid #192448;background:#fffefa;color:inherit;min-height:44px;border-radius:10px;padding:6px 12px;justify-content:center}
+button:hover:not(:disabled){box-shadow:0 2px #192448}
+button:disabled{opacity:.6;cursor:default}
+.primary,h2,.tabs button[aria-pressed=true]{background:#334ddd;color:white}
+.window,.readout{border:2px solid #192448;background:#fffcf1;border-radius:16px;overflow:hidden;box-shadow:3px 4px #192448}
+.intro{padding:5vw}
+.intro button{margin:10px 0}
+h1{font-size:clamp(32px,6vw,68px);line-height:1;letter-spacing:-.05em;margin:0}
+.readout{padding:10px 16px;font-weight:700;margin-bottom:20px}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+h2,.tabs{margin:0;padding:10px 16px;font-size:18px;min-height:64px}
+.tabs button,.grow{flex:1}
+h2 small{margin-left:auto}
+article{padding:18px;border-top:2px solid #192448}
+article strong{display:block;font-size:19px;overflow-wrap:anywhere}
+.row+.row,.actions{margin-top:10px}
+small{font-weight:650;font-size:14px;gap:4px}
+svg{width:20px;height:20px}
+small svg{width:16px;height:16px}
+.row small:last-child{flex-shrink:0}
+.meter{display:flex;gap:4px;margin-bottom:4px}
+.meter i{height:9px;border-radius:4px;background:#ced5e3;flex:1}
+.meter .filled{background:#334ddd}
+.active{background:#e7ebff}
+.done{background:#c1f5da}
+.urgent{background:#ffdfb7}
+.empty,.hint{text-align:center;padding:10px}
+@media(max-width:760px){.board{grid-template-columns:1fr;gap:12px}main{padding:10px}article,.readout,h2,.tabs{padding:8px 12px}button{padding:5px 8px}.readout,button{font-size:14px}.readout{margin-bottom:12px}.readout svg{display:none}h2,.tabs{min-height:44px}header{margin-bottom:10px}.row+.row{margin-top:3px}}
