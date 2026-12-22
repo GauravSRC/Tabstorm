@@ -48,10 +48,12 @@ test("phone can park the required message, retrieve it and win without storage",
 }) => {
   const page = await browser.newPage({
     baseURL,
-    viewport: { width: 360, height: 740 },
+    viewport: { width: 320, height: 640 },
     hasTouch: true,
     isMobile: true,
   });
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
   await page.addInitScript(() =>
     Object.defineProperty(window, "localStorage", {
       get() {
@@ -61,8 +63,11 @@ test("phone can park the required message, retrieve it and win without storage",
   );
   await page.goto("/");
   await button(page, "Toggle theme").tap();
+  await page.setViewportSize({ width: 375, height: 760 });
   await button(page, "Play").tap();
   await twice(page, "Lab");
+  await expect(page.locator(".hint")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("button", { name: /Dismiss/ })).toBeInViewport({ ratio: 1 });
   await expect(page.locator(".urgent").getByText("Later")).toBeInViewport({ ratio: 1 });
   await page.locator(".urgent").getByText("Later").tap();
   await button(page, /Later 1/).tap();
@@ -71,9 +76,13 @@ test("phone can park the required message, retrieve it and win without storage",
     .getByRole("button", { name: /Handle/ })
     .tap();
   await twice(page, "Patch");
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.setViewportSize({ width: 360, height: 740 });
   await twice(page, "Club");
   await expect(button(page, "Same day again")).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
   await page.close();
 });
 

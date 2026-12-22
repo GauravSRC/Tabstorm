@@ -108,7 +108,8 @@ export default function Game() {
       save("theme", mode);
     };
     if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-      document.startViewTransition(change);
+      // A resize can skip the animation while the theme change still takes effect.
+      document.startViewTransition(change).ready.catch(() => {});
     else change();
   }
   function play(challenge: Challenge, previous?: Run) {
